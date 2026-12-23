@@ -1,0 +1,25 @@
+appId: com.prisra.ten4english
+---
+- launchApp: { clearState: true, permissions: { all: allow } }
+- extendedWaitUntil: { visible: "Українська", timeout: 60000 }
+- tapOn: "Українська"
+- takeScreenshot: uk_1home
+- extendedWaitUntil: { visible: "Почути інспектора", timeout: 20000 }
+- tapOn: "Почути інспектора"
+- extendedWaitUntil: { visible: "Погоджуюся, почати", timeout: 20000 }
+- tapOn: "Погоджуюся, почати"
+- extendedWaitUntil: { visible: "Натисніть і відповідайте", timeout: 20000 }
+- tapOn: "Натисніть і відповідайте"
+- extendedWaitUntil: { visible: "Готово", timeout: 10000 }
+- takeScreenshot: uk_2rec
+- waitForAnimationToEnd: { timeout: 3000 }
+- tapOn: "Готово"
+- extendedWaitUntil: { visible: "Повторити", timeout: 40000 }
+- takeScreenshot: uk_3answer
+- stopApp
+- launchApp: { clearState: false }
+- scrollUntilVisible: { element: "Усі запитання і знаки", direction: DOWN }
+- extendedWaitUntil: { visible: "Усі запитання і знаки", timeout: 20000 }
+- tapOn: "Усі запитання і знаки"
+- extendedWaitUntil: { visible: "Послухати", timeout: 10000 }
+- takeScreenshot: uk_4list

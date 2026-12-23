@@ -1,0 +1,89 @@
+{
+  "expo": {
+    "name": "10-4 English for Truck Drivers",
+    "slug": "ten4-english",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "experiments": {
+      "baseUrl": "/apps/trucker-english"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "name": "10-4 English for Truck Drivers",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-localization",
+      "expo-asset",
+      "expo-font",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "10-4 English records your spoken answer when you tap the button, to check whether an officer would understand it.",
+          "enableBackgroundPlayback": false,
+          "enableBackgroundRecording": false
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash.png",
+          "imageWidth": 260,
+          "resizeMode": "contain",
+          "backgroundColor": "#FFC21A"
+        }
+      ]
+    ],
+    "icon": "./assets/icon.png",
+    "owner": "sergmols",
+    "backgroundColor": "#EDF0F2",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.prisra.ten4english",
+      "config": {
+        "usesNonExemptEncryption": false
+      },
+      "infoPlist": {
+        "CFBundleLocalizations": [
+          "en",
+          "es",
+          "ru",
+          "uk"
+        ]
+      }
+    },
+    "android": {
+      "package": "com.prisra.ten4english",
+      "adaptiveIcon": {
+        "backgroundColor": "#FFC21A",
+        "foregroundImage": "./assets/android-fg.png",
+        "monochromeImage": "./assets/android-mono.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+        "android.permission.FOREGROUND_SERVICE_MICROPHONE",
+        "android.permission.POST_NOTIFICATIONS"
+      ],
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS"
+      ]
+    },
+    "locales": {
+      "es": "./locales/es.json",
+      "ru": "./locales/ru.json",
+      "uk": "./locales/uk.json"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "37097564-2c53-4479-9a80-d407013c00bb"
+      }
+    }
+  }
+}

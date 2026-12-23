@@ -1,0 +1,23 @@
+name: android-build
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - run: npm ci
+      - name: Signing files
+        env: { KS_B64: '${{ secrets.KS_B64 }}', KS_PASS: '${{ secrets.KS_PASS }}' }
+        run: |
+          echo "$KS_B64" | base64 -d > upload.p12
+          python3 -c "import json,os;p=os.environ['KS_PASS'];json.dump({'android':{'keystore':{'keystorePath':'upload.p12','keystorePassword':p,'keyAlias':'ten4','keyPassword':p}}},open('credentials.json','w'))"
+      - name: Build AAB (local EAS build, no cloud quota)
+        env: { EXPO_TOKEN: '${{ secrets.EXPO_TOKEN }}', EAS_NO_VCS: '1' }
+        run: npx -y eas-cli@latest build -p android --profile production --local --non-interactive --output ten4.aab
+      - uses: actions/upload-artifact@v4
+        with: { name: ten4-aab, path: ten4.aab, retention-days: 7 }

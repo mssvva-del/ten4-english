@@ -1,0 +1,26 @@
+name: ios-build
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - name: Pick newest Xcode 26 (SDK 58 ExpoModulesJSI needs 26.4+; 26.2/26.3 fail with Swift data-race errors)
+        run: |
+          ls -d /Applications/Xcode_*.app
+          X=$(ls -d /Applications/Xcode_26.*.app | sort -V | tail -1); echo "$X"; sudo xcode-select -s "$X"; xcodebuild -version
+      - run: npm ci
+      - name: Signing files
+        env: { P12_B64: '${{ secrets.P12_B64 }}', P12_PASS: '${{ secrets.P12_PASS }}', PROFILE_B64: '${{ secrets.PROFILE_B64 }}' }
+        run: |
+          echo "$P12_B64" | base64 -d > dist.p12
+          echo "$PROFILE_B64" | base64 -d > app.mobileprovision
+          python3 -c "import json,os;json.dump({'ios':{'provisioningProfilePath':'app.mobileprovision','distributionCertificate':{'path':'dist.p12','password':os.environ['P12_PASS']}}},open('credentials.json','w'))"
+      - name: Build IPA (local EAS build, no cloud quota)
+        env: { EXPO_TOKEN: '${{ secrets.EXPO_TOKEN }}', EAS_NO_VCS: '1' }
+        run: npx -y eas-cli@latest build -p ios --profile production --local --non-interactive --output ten4.ipa
+      - uses: actions/upload-artifact@v4
+        with: { name: ten4-ipa, path: ten4.ipa, retention-days: 7 }

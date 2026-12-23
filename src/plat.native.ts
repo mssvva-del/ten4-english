@@ -1,0 +1,11 @@
+import { BackHandler, Linking, Platform } from 'react-native';
+import type { Lang } from './strings';
+export const NATIVE = true, BASE = 'https://guidesdaily.com/apps/trucker-english', SRC = 'app_' + Platform.OS;
+export const query = () => new URLSearchParams('');
+export const cleanUrl = () => {};
+export const setPage = (_: Lang, __: string) => {};
+export const open = (url: string) => { Linking.openURL(url).catch(() => {}); };
+export const openList = (_: Lang) => {};
+export const micSettings = () => { Linking.openSettings().catch(() => {}); };
+export const onBack = (f: () => boolean) => { const s = BackHandler.addEventListener('hardwareBackPress', f); return () => s.remove(); };
+export const accessUrl = (id: string) => BASE + '/practice?access=' + id;

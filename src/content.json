@@ -1,0 +1,309 @@
+{
+ "questions": [
+  {
+   "id": "from_to",
+   "topic": "trip",
+   "en": "Where are you coming from, and where are you going?",
+   "again": "Where did you start this trip? And where will you deliver?",
+   "say": "I am coming from [city, state], and I am going to [city, state].",
+   "ru": "Откуда и куда вы едете?",
+   "uk": "Звідки і куди ви їдете?",
+   "es": "¿De dónde viene y a dónde va?"
+  },
+  {
+   "id": "company",
+   "topic": "trip",
+   "en": "What company do you drive for?",
+   "again": "Who do you work for?",
+   "say": "I drive for [company].",
+   "ru": "На какую компанию вы работаете?",
+   "uk": "На яку компанію ви працюєте?",
+   "es": "¿Para qué compañía maneja?"
+  },
+  {
+   "id": "license",
+   "topic": "papers",
+   "en": "Can I see your driver's license, please?",
+   "again": "Show me your CDL, please.",
+   "say": "Yes, officer. Here is my license.",
+   "ru": "Покажите, пожалуйста, права.",
+   "uk": "Покажіть, будь ласка, права.",
+   "es": "¿Me permite su licencia, por favor?"
+  },
+  {
+   "id": "cargo",
+   "topic": "load",
+   "en": "What are you hauling today?",
+   "again": "What is in your trailer?",
+   "say": "I am hauling [cargo].",
+   "ru": "Что вы везёте?",
+   "uk": "Що ви везете?",
+   "es": "¿Qué carga lleva hoy?"
+  },
+  {
+   "id": "start",
+   "topic": "hours",
+   "en": "What time did you start driving today?",
+   "again": "When did your day begin?",
+   "say": "I started driving at [time].",
+   "ru": "Во сколько вы сегодня начали ехать?",
+   "uk": "О котрій ви сьогодні почали їхати?",
+   "es": "¿A qué hora empezó a manejar hoy?"
+  },
+  {
+   "id": "weight",
+   "topic": "load",
+   "en": "How much does your load weigh?",
+   "again": "What is the weight of your cargo?",
+   "say": "It weighs about [weight] pounds.",
+   "ru": "Сколько весит груз?",
+   "uk": "Скільки важить вантаж?",
+   "es": "¿Cuánto pesa su carga?"
+  },
+  {
+   "id": "bol",
+   "topic": "papers",
+   "en": "Do you have the bill of lading?",
+   "again": "Can I see the papers for this load?",
+   "say": "Yes, officer. Here is the bill of lading.",
+   "ru": "Есть ли у вас накладная на груз?",
+   "uk": "Чи є у вас накладна на вантаж?",
+   "es": "¿Tiene la carta de porte?"
+  },
+  {
+   "id": "logs",
+   "topic": "hours",
+   "en": "Can you show me your logbook?",
+   "again": "I need to see your hours of service.",
+   "say": "Yes. It is on my tablet. Here are my logs.",
+   "ru": "Покажите журнал часов работы.",
+   "uk": "Покажіть журнал годин роботи.",
+   "es": "¿Me muestra su bitácora?"
+  },
+  {
+   "id": "break",
+   "topic": "hours",
+   "en": "When did you take your last break?",
+   "again": "When did you last stop to rest?",
+   "say": "My last break was at [time], for thirty minutes.",
+   "ru": "Когда вы последний раз отдыхали?",
+   "uk": "Коли ви востаннє відпочивали?",
+   "es": "¿Cuándo tomó su último descanso?"
+  },
+  {
+   "id": "hours_today",
+   "topic": "hours",
+   "en": "How many hours have you driven today?",
+   "again": "How long have you been driving?",
+   "say": "I have driven [number] hours today.",
+   "ru": "Сколько часов вы сегодня за рулём?",
+   "uk": "Скільки годин ви сьогодні за кермом?",
+   "es": "¿Cuántas horas ha manejado hoy?"
+  },
+  {
+   "id": "medcard",
+   "topic": "papers",
+   "en": "When does your medical card expire?",
+   "again": "Is your medical card still good? Until when?",
+   "say": "It expires in [month, year].",
+   "ru": "Когда заканчивается медкарта?",
+   "uk": "Коли закінчується медкарта?",
+   "es": "¿Cuándo vence su certificado médico?"
+  },
+  {
+   "id": "pretrip",
+   "topic": "truck",
+   "en": "Did you inspect your truck before this trip?",
+   "again": "Did you check your truck this morning?",
+   "say": "Yes, officer. I checked the brakes, tires and lights.",
+   "ru": "Осмотрели ли вы трак перед рейсом?",
+   "uk": "Чи оглянули ви трак перед рейсом?",
+   "es": "¿Revisó su camión antes del viaje?"
+  },
+  {
+   "id": "owner",
+   "topic": "truck",
+   "en": "Is this your truck or a company truck?",
+   "again": "Who owns this truck?",
+   "say": "It is [my truck / a company truck].",
+   "ru": "Это ваш трак или компании?",
+   "uk": "Це ваш трак чи компанії?",
+   "es": "¿El camión es suyo o de la compañía?"
+  },
+  {
+   "id": "seal",
+   "topic": "load",
+   "en": "Is your trailer sealed?",
+   "again": "Is there a seal on the trailer doors?",
+   "say": "[Yes, it is sealed. / No, it is not sealed.]",
+   "ru": "Опломбирован ли прицеп?",
+   "uk": "Чи опломбований причіп?",
+   "es": "¿El remolque lleva sello?"
+  },
+  {
+   "id": "hazmat",
+   "topic": "load",
+   "en": "Are you carrying any hazardous materials?",
+   "again": "Is there anything dangerous in the load?",
+   "say": "[No, officer, no hazardous materials. / Yes, here are the papers.]",
+   "ru": "Везёте ли вы опасные грузы?",
+   "uk": "Чи везете ви небезпечні вантажі?",
+   "es": "¿Lleva materiales peligrosos?"
+  },
+  {
+   "id": "engine",
+   "topic": "orders",
+   "en": "Turn off the engine, please. What did I ask you to do?",
+   "again": "Please shut off your truck. Tell me what I said.",
+   "say": "You asked me to turn off the engine.",
+   "ru": "Заглушите двигатель. О чём я вас попросил?",
+   "uk": "Заглушіть двигун. Про що я вас попросив?",
+   "es": "Apague el motor. ¿Qué le pedí?"
+  },
+  {
+   "id": "signal",
+   "topic": "orders",
+   "en": "Turn on your left turn signal. What did I ask you to do?",
+   "again": "Put on your left blinker. Tell me what I said.",
+   "say": "You asked me to turn on the left turn signal.",
+   "ru": "Включите левый поворотник. О чём я вас попросил?",
+   "uk": "Увімкніть лівий поворотник. Про що я вас попросив?",
+   "es": "Ponga la direccional izquierda. ¿Qué le pedí?"
+  },
+  {
+   "id": "problems",
+   "topic": "truck",
+   "en": "Do you have any problems with your truck today?",
+   "again": "Is anything broken on the truck?",
+   "say": "[No, officer, everything works. / Yes, I have a problem with the ...]",
+   "ru": "Есть ли сегодня проблемы с траком?",
+   "uk": "Чи є сьогодні проблеми з траком?",
+   "es": "¿Tiene algún problema con el camión hoy?"
+  },
+  {
+   "id": "alone",
+   "topic": "trip",
+   "en": "Are you driving alone today?",
+   "again": "Is anybody with you in the truck?",
+   "say": "[Yes, I am alone. / No, I have a co-driver.]",
+   "ru": "Вы сегодня едете один?",
+   "uk": "Ви сьогодні їдете самі?",
+   "es": "¿Viene solo hoy?"
+  },
+  {
+   "id": "deliver",
+   "topic": "trip",
+   "en": "When do you need to deliver this load?",
+   "again": "What is your delivery time?",
+   "say": "I need to deliver it on [day] at [time].",
+   "ru": "Когда нужно доставить груз?",
+   "uk": "Коли треба доставити вантаж?",
+   "es": "¿Cuándo tiene que entregar la carga?"
+  }
+ ],
+ "signs": [
+  {
+   "id": "weigh",
+   "img": "D8-1",
+   "words": "WEIGH STATION 1 MILE",
+   "say": "There is a weigh station in one mile. I must pull in if it is open.",
+   "ru": "Через милю весовая. Следуйте указаниям и заезжайте, если открыта.",
+   "uk": "За милю вагова. Виконуйте вказівки і заїжджайте, якщо відкрита.",
+   "es": "Hay una báscula en una milla. Siga las indicaciones y entre si está abierta."
+  },
+  {
+   "id": "weight10",
+   "img": "R12-1",
+   "words": "WEIGHT LIMIT 10 TONS",
+   "say": "The weight limit is ten tons. I cannot go here if my truck is heavier.",
+   "ru": "Предел веса 10 тонн. Тяжелее — не заезжать.",
+   "uk": "Межа ваги 10 тонн. Важчим не можна.",
+   "es": "El límite de peso es de 10 toneladas. Si pesa más, no pase."
+  },
+  {
+   "id": "clear",
+   "img": "W12-2a",
+   "words": "14 FT 4 IN",
+   "say": "The clearance is fourteen feet four inches. My truck must be lower.",
+   "ru": "Высота проезда 14 футов 4 дюйма. Трак должен быть ниже.",
+   "uk": "Висота проїзду 14 футів 4 дюйми. Трак має бути нижчим.",
+   "es": "La altura libre es de 14 pies 4 pulgadas. Su camión debe ser más bajo."
+  },
+  {
+   "id": "wrong",
+   "img": "R5-1a",
+   "words": "WRONG WAY",
+   "say": "I am going the wrong way. I must stop and turn back safely.",
+   "ru": "Вы едете навстречу движению. Остановитесь.",
+   "uk": "Ви їдете назустріч руху. Зупиніться.",
+   "es": "Va en sentido contrario. Deténgase."
+  },
+  {
+   "id": "dne",
+   "img": "R5-1",
+   "words": "DO NOT ENTER",
+   "say": "I cannot enter this road.",
+   "ru": "Въезд запрещён.",
+   "uk": "В'їзд заборонено.",
+   "es": "No entre."
+  },
+  {
+   "id": "pass",
+   "img": "R4-1",
+   "words": "DO NOT PASS",
+   "say": "I cannot pass other vehicles here.",
+   "ru": "Обгон запрещён.",
+   "uk": "Обгін заборонено.",
+   "es": "No rebase."
+  },
+  {
+   "id": "ice",
+   "img": "W8-13",
+   "words": "BRIDGE ICES BEFORE ROAD",
+   "say": "The bridge can have ice before the road does. I must slow down.",
+   "ru": "Мост замерзает раньше дороги. Сбавьте скорость.",
+   "uk": "Міст замерзає раніше за дорогу. Зменшіть швидкість.",
+   "es": "El puente se congela antes que el camino. Baje la velocidad."
+  },
+  {
+   "id": "work",
+   "img": "W20-1",
+   "words": "ROAD WORK 1000 FT",
+   "say": "There is road work in one thousand feet. I must slow down and watch for workers.",
+   "ru": "Через 1000 футов дорожные работы. Сбавьте скорость.",
+   "uk": "За 1000 футів дорожні роботи. Зменшіть швидкість.",
+   "es": "Hay obras a 1000 pies. Baje la velocidad."
+  },
+  {
+   "id": "alt",
+   "board": [
+    "CRASH AHEAD",
+    "USE ALT ROUTE"
+   ],
+   "words": "CRASH AHEAD. USE ALT ROUTE.",
+   "say": "There is a crash ahead. I should take another road.",
+   "ru": "Впереди авария. Выберите другой маршрут.",
+   "uk": "Попереду аварія. Оберіть інший маршрут.",
+   "es": "Hay un choque adelante. Tome otra ruta."
+  },
+  {
+   "id": "merge",
+   "board": [
+    "LEFT LANE CLOSED",
+    "MERGE RIGHT"
+   ],
+   "words": "LEFT LANE CLOSED. MERGE RIGHT.",
+   "say": "The left lane is closed. I must move to the right lane.",
+   "ru": "Левая полоса закрыта. Перестройтесь вправо.",
+   "uk": "Ліва смуга закрита. Перестройтеся вправо.",
+   "es": "El carril izquierdo está cerrado. Pase al derecho."
+  }
+ ],
+ "signQ": {
+  "en": "What does this sign mean?",
+  "again": "Tell me about this sign. What should you do?",
+  "ru": "Что означает этот знак и что делать?",
+  "uk": "Що означає цей знак і що робити?",
+  "es": "¿Qué significa esta señal y qué debe hacer?"
+ }
+}

@@ -1,0 +1,10 @@
+node_modules
+.expo
+.env*
+credentials.json
+*.p12
+*.p8
+*.mobileprovision
+ios
+android
+qa/out

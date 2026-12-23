@@ -1,0 +1,25 @@
+appId: com.prisra.ten4english
+---
+- launchApp: { clearState: true, permissions: { all: allow } }
+- extendedWaitUntil: { visible: "Español", timeout: 60000 }
+- tapOn: "Español"
+- takeScreenshot: es_1home
+- extendedWaitUntil: { visible: "Escuchar al oficial", timeout: 20000 }
+- tapOn: "Escuchar al oficial"
+- extendedWaitUntil: { visible: "Acepto, empezar", timeout: 20000 }
+- tapOn: "Acepto, empezar"
+- extendedWaitUntil: { visible: "Toque y conteste", timeout: 20000 }
+- tapOn: "Toque y conteste"
+- extendedWaitUntil: { visible: "Listo", timeout: 10000 }
+- takeScreenshot: es_2rec
+- waitForAnimationToEnd: { timeout: 3000 }
+- tapOn: "Listo"
+- extendedWaitUntil: { visible: "Repetir", timeout: 40000 }
+- takeScreenshot: es_3answer
+- stopApp
+- launchApp: { clearState: false }
+- scrollUntilVisible: { element: "Todas las preguntas y señales", direction: DOWN }
+- extendedWaitUntil: { visible: "Todas las preguntas y señales", timeout: 20000 }
+- tapOn: "Todas las preguntas y señales"
+- extendedWaitUntil: { visible: "Escuchar", timeout: 10000 }
+- takeScreenshot: es_4list
