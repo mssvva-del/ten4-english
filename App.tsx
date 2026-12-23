@@ -43,7 +43,7 @@ export default function App() { return <SafeAreaProvider><Main /></SafeAreaProvi
 function Main() {
   const inset = useSafeAreaInsets();
   const t = useColorScheme() === 'dark' ? NIGHT : DAY, { width } = useWindowDimensions();
-  const [ready] = useFonts({ [H]: require('./assets/fonts/RobotoCondensed_800ExtraBold.ttf') });
+  const [fontOk, fontErr] = useFonts({ [H]: require('./assets/fonts/RobotoCondensed_800ExtraBold.ttf') });
   const [lang, setLangS] = useState<Lang>('en'), [scr, setScr] = useState<'home' | 'stop' | 'result' | 'privacy' | 'price' | 'all' | 'list' | 'consent'>('home'), [agreed, setAgreed] = useState(!NATIVE);
   const [ids, setIds] = useState<string[]>([]), [i, setI] = useState(0), [res, setRes] = useState<Result[]>([]);
   const [done, setDone] = useState(false), [daily, setDaily] = useState(''), [seen, setSeen] = useState<string[]>([]);
@@ -57,7 +57,7 @@ function Main() {
     const a = await get<Access | null>('acc', null), ok = a && a.end > Date.now(); if (ok) setAcc(a);
     const pid = q.get('payment_id') || q.get('access') || '', back = !!q.get('payment_id'); if (pid) cleanUrl(); // the return link carries an email
     setLoaded(true); event('visit', l); checkPay(pid, back, ok ? a : null);
-  })(); }, []);
+  })().catch(() => setLoaded(true)); }, []); // a broken saved value must never leave a blank screen
   useEffect(() => { setPage(lang, T.title); }, [lang]);
   useEffect(() => onBack(() => { if (scr === 'home') return false; stopPlay(); setScr('home'); return true; }), [scr]);
   useEffect(() => { scroll.current?.scrollTo({ y: 0, animated: false }); }, [scr, i]);
@@ -79,7 +79,7 @@ function Main() {
     const all = [...new Set([...seen, ...r.map(x => x.id)])]; setSeen(all); put('seen', all); setDaily(today()); put('daily', today());
     if (r.length > 1 && !done) { setDone(true); put('done', true); event('stop_done', lang); } setScr('result');
   };
-  if (!ready || !loaded) return <View style={{ flex: 1, backgroundColor: t.bg }} />;
+  if (!(fontOk || fontErr) || !loaded) return <View style={{ flex: 1, backgroundColor: t.bg }} />;
   const legal = <Text style={[s.legal, { color: t.dim }]}>{T.legal}</Text>;
   return <View style={{ flex: 1, backgroundColor: t.bg }}><StatusBar style="auto" />
     <ScrollView ref={scroll} contentContainerStyle={[s.page, { paddingHorizontal: width < 360 ? 16 : 20 }, NATIVE && { paddingTop: inset.top + 4, paddingBottom: inset.bottom + 24 }]} keyboardShouldPersistTaps="handled">

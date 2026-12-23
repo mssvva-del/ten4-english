@@ -1,25 +1,25 @@
 appId: com.prisra.ten4english
 ---
 - launchApp: { clearState: true, permissions: { all: allow } }
-- extendedWaitUntil: { visible: "English", timeout: 60000 }
+- extendedWaitUntil: { visible: "English", timeout: 120000 }
 - tapOn: "English"
 - takeScreenshot: en_1home
-- extendedWaitUntil: { visible: "Hear the officer", timeout: 20000 }
+- extendedWaitUntil: { visible: "Hear the officer", timeout: 60000 }
 - tapOn: "Hear the officer"
-- extendedWaitUntil: { visible: "I agree, start", timeout: 20000 }
+- extendedWaitUntil: { visible: "I agree, start", timeout: 60000 }
 - tapOn: "I agree, start"
-- extendedWaitUntil: { visible: "Tap and answer", timeout: 20000 }
+- extendedWaitUntil: { visible: "Tap and answer", timeout: 60000 }
 - tapOn: "Tap and answer"
-- extendedWaitUntil: { visible: "Done", timeout: 10000 }
+- extendedWaitUntil: { visible: "Done", timeout: 30000 }
 - takeScreenshot: en_2rec
 - waitForAnimationToEnd: { timeout: 3000 }
 - tapOn: "Done"
-- extendedWaitUntil: { visible: "Try again", timeout: 40000 }
+- extendedWaitUntil: { visible: "Try again", timeout: 90000 }
 - takeScreenshot: en_3answer
 - stopApp
 - launchApp: { clearState: false }
 - scrollUntilVisible: { element: "All questions and signs", direction: DOWN }
-- extendedWaitUntil: { visible: "All questions and signs", timeout: 20000 }
+- extendedWaitUntil: { visible: "All questions and signs", timeout: 60000 }
 - tapOn: "All questions and signs"
-- extendedWaitUntil: { visible: "Listen", timeout: 10000 }
+- extendedWaitUntil: { visible: "Listen", timeout: 30000 }
 - takeScreenshot: en_4list

@@ -28,7 +28,7 @@ jobs:
           profile: pixel_6
           ram-size: 4096M
           emulator-options: -no-window -gpu swiftshader_indirect -no-boot-anim
-          script: adb install qa/app.apk && adb logcat -c && (bash qa/run.sh; R=$?; adb logcat -d -t 6000 '*:W' ReactNativeJS:V > qa/out/logcat.txt; adb shell getprop ro.product.locale > qa/out/locale.txt; exit $R)
+          script: bash qa/android.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: out-android, path: qa/out, retention-days: 7, include-hidden-files: true }
@@ -50,7 +50,8 @@ jobs:
       - run: |
           UDID=$(xcrun simctl list devices available -j | python3 -c "import sys,json;print([d['udid'] for v in json.load(sys.stdin)['devices'].values() for d in v if d['name'].startswith('iPhone')][-1])")
           xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b; xcrun simctl install "$UDID" dd/Build/Products/Release-iphonesimulator/*.app
-          bash qa/run.sh
+          R=0; bash qa/run.sh || R=$?
+          xcrun simctl spawn "$UDID" log show --last 25m --style compact --predicate 'process CONTAINS "104" OR process CONTAINS "ten4" OR subsystem == "com.facebook.react.log"' 2>/dev/null | tail -3000 > qa/out/log.txt; exit $R
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: out-ios, path: qa/out, retention-days: 7, include-hidden-files: true }

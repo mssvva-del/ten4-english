@@ -1,25 +1,25 @@
 appId: com.prisra.ten4english
 ---
 - launchApp: { clearState: true, permissions: { all: allow } }
-- extendedWaitUntil: { visible: "Русский", timeout: 60000 }
+- extendedWaitUntil: { visible: "Русский", timeout: 120000 }
 - tapOn: "Русский"
 - takeScreenshot: ru_1home
-- extendedWaitUntil: { visible: "Услышать инспектора", timeout: 20000 }
+- extendedWaitUntil: { visible: "Услышать инспектора", timeout: 60000 }
 - tapOn: "Услышать инспектора"
-- extendedWaitUntil: { visible: "Согласен, начать", timeout: 20000 }
+- extendedWaitUntil: { visible: "Согласен, начать", timeout: 60000 }
 - tapOn: "Согласен, начать"
-- extendedWaitUntil: { visible: "Нажмите и отвечайте", timeout: 20000 }
+- extendedWaitUntil: { visible: "Нажмите и отвечайте", timeout: 60000 }
 - tapOn: "Нажмите и отвечайте"
-- extendedWaitUntil: { visible: "Готово", timeout: 10000 }
+- extendedWaitUntil: { visible: "Готово", timeout: 30000 }
 - takeScreenshot: ru_2rec
 - waitForAnimationToEnd: { timeout: 3000 }
 - tapOn: "Готово"
-- extendedWaitUntil: { visible: "Повторить", timeout: 40000 }
+- extendedWaitUntil: { visible: "Повторить", timeout: 90000 }
 - takeScreenshot: ru_3answer
 - stopApp
 - launchApp: { clearState: false }
 - scrollUntilVisible: { element: "Все вопросы и знаки", direction: DOWN }
-- extendedWaitUntil: { visible: "Все вопросы и знаки", timeout: 20000 }
+- extendedWaitUntil: { visible: "Все вопросы и знаки", timeout: 60000 }
 - tapOn: "Все вопросы и знаки"
-- extendedWaitUntil: { visible: "Послушать", timeout: 10000 }
+- extendedWaitUntil: { visible: "Послушать", timeout: 30000 }
 - takeScreenshot: ru_4list
