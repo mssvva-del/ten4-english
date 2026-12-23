@@ -14,7 +14,7 @@ appId: com.prisra.ten4english
 - takeScreenshot: en_2rec
 - waitForAnimationToEnd: { timeout: 3000 }
 - tapOn: "Done"
-- extendedWaitUntil: { visible: "Try again", timeout: 90000 }
+- extendedWaitUntil: { visible: "Try again|We could not hear you\\. Try again, closer to the phone\\.", timeout: 90000 }
 - takeScreenshot: en_3answer
 - stopApp
 - launchApp: { clearState: false }

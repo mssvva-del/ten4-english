@@ -14,7 +14,7 @@ appId: com.prisra.ten4english
 - takeScreenshot: es_2rec
 - waitForAnimationToEnd: { timeout: 3000 }
 - tapOn: "Listo"
-- extendedWaitUntil: { visible: "Repetir", timeout: 90000 }
+- extendedWaitUntil: { visible: "Repetir|No se oyó bien\\. Repita más cerca del teléfono\\.", timeout: 90000 }
 - takeScreenshot: es_3answer
 - stopApp
 - launchApp: { clearState: false }

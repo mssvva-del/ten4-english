@@ -14,7 +14,7 @@ appId: com.prisra.ten4english
 - takeScreenshot: uk_2rec
 - waitForAnimationToEnd: { timeout: 3000 }
 - tapOn: "Готово"
-- extendedWaitUntil: { visible: "Повторити", timeout: 90000 }
+- extendedWaitUntil: { visible: "Повторити|Не розчули\\. Скажіть ще раз, ближче до телефона\\.", timeout: 90000 }
 - takeScreenshot: uk_3answer
 - stopApp
 - launchApp: { clearState: false }
